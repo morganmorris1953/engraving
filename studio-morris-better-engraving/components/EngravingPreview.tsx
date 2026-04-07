@@ -15,8 +15,7 @@ export default function EngravingPreview(props: any) {
         <EngravedImage
           cloudinaryId={cloudinaryId} // ← Fixed: changed from src
           alt={title}
-          text="Preview Text"
-          layout={engravingLayout}
+          //layout={engravingLayout}
         />
       </div>
 

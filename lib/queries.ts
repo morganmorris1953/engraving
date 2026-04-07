@@ -1,0 +1,39 @@
+export const productsQuery = `
+*[_type == "product"]{
+  _id,
+  title,
+  basePrice,
+  cloudinaryId,
+  categories,
+  engravingLayout{
+    text,
+    x,
+    y,
+    fontSize,
+    color,
+    rotation,
+    fontFamily,
+    alignment,
+    overlays[]{
+      text,
+      x,
+      y,
+      fontSize,
+      color,
+      rotation,
+      fontFamily,
+      alignment
+    }
+  },
+  overlays[]{
+    text,
+    x,
+    y,
+    fontSize,
+    color,
+    rotation,
+    fontFamily,
+    alignment
+  }
+}
+`;

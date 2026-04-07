@@ -5,84 +5,137 @@ import EngravedImage from '../../components/EngravedImage'
 import {PatchEvent, set, useFormValue} from 'sanity'
 
 export default function EngravingLayoutInput(props: any) {
-  const {value = {}, onChange, document} = props
-  //const cloudinaryId = props.document?.cloudinaryId
-  //const cloudinaryId = document?.cloudinaryId
+  const {value = {}, onChange} = props
   const cloudinaryId = useFormValue(['cloudinaryId']) as string
-  const title = useFormValue(['title']) as string
 
-  const handleChange = (field: string, newValue: number | string) => {
-    onChange(PatchEvent.from(set({...value, [field]: newValue})))
+  const overlay = {
+    text: value?.text ?? 'Company Name',
+    x: value?.x ?? 50,
+    y: value?.y ?? 50,
+    fontSize: value?.fontSize ?? 24,
+    color: value?.color ?? '#000000',
+    fontFamily: value?.fontFamily ?? 'Arial',
+    fontWeight: value?.fontWeight ?? 'bold',
+    rotation: value?.rotation ?? 0,
+    alignment: value?.alignment ?? 'center',
+
+    boxWidth: value?.boxWidth ?? 200,
+    boxHeight: value?.boxHeight ?? 80,
   }
-  console.log('handleChange Example:', {handleChange})
-  console.log('DOC:', document)
-  console.log('Cloudinary ID:', cloudinaryId)
-  console.log('Current Layout Value:', value)
+
+  const updateField = (field: string, val: any) => {
+    onChange(PatchEvent.from(set({...value, [field]: val})))
+  }
+
   return (
-    <div>
-      {/* ✅ LIVE PREVIEW */}
+    <div style={{padding: 16}}>
       {cloudinaryId && (
         <div
           style={{
-            width: 300,
-            height: 300,
+            width: 400,
             position: 'relative',
-            marginBottom: 16,
-            border: '1px solid #ddd',
+            marginBottom: 20,
           }}
         >
-          <EngravedImage cloudinaryId={cloudinaryId} layout={value} />
+          {/* ✅ REAL RENDER */}
+          <EngravedImage cloudinaryId={cloudinaryId} overlays={[overlay]} />
+
+          {/* ✅ RED DASHED BOX (SANITY ONLY) */}
+          <div
+            style={{
+              position: 'absolute',
+              left: `${overlay.x}%`,
+              top: `${100 - overlay.y}%`,
+              transform: 'translate(-50%, -50%)',
+
+              width: overlay.boxWidth,
+              height: overlay.boxHeight,
+
+              border: '2px dashed red',
+              background: 'rgba(255,0,0,0.05)',
+              pointerEvents: 'none',
+            }}
+          />
         </div>
       )}
 
-      {!cloudinaryId && <div style={{marginBottom: 16}}>Enter a Cloudinary ID above</div>}
+      {/* ===================== */}
+      {/* CONTROLS */}
+      {/* ===================== */}
 
-      {/* ✅ CONTROLS */}
-      <div style={{display: 'grid', gap: 8}}>
-        <label>
-          X Position (%)
-          <input
-            type="number"
-            value={value.x ?? 0}
-            onChange={(e) => handleChange('x', Number(e.target.value))}
-          />
-        </label>
+      <div>
+        <label>Text</label>
+        <input
+          type="text"
+          value={overlay.text}
+          onChange={(e) => updateField('text', e.target.value)}
+        />
+      </div>
 
-        <label>
-          Y Position (%)
-          <input
-            type="number"
-            value={value.y ?? 0}
-            onChange={(e) => handleChange('y', Number(e.target.value))}
-          />
-        </label>
+      <div>
+        <label>X: {overlay.x.toFixed(1)}%</label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={overlay.x}
+          onChange={(e) => updateField('x', Number(e.target.value))}
+        />
+      </div>
 
-        <label>
-          Font Size
-          <input
-            type="number"
-            value={value.fontSize ?? 40}
-            onChange={(e) => handleChange('fontSize', Number(e.target.value))}
-          />
-        </label>
+      <div>
+        <label>Y: {overlay.y.toFixed(1)}%</label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={overlay.y}
+          onChange={(e) => updateField('y', Number(e.target.value))}
+        />
+      </div>
 
-        <label>
-          Color
-          <input
-            type="text"
-            value={value.color ?? 'black'}
-            onChange={(e) => handleChange('color', e.target.value)}
-          />
-        </label>
+      <div>
+        <label>Box Width: {overlay.boxWidth}px</label>
+        <input
+          type="range"
+          min="50"
+          max="400"
+          value={overlay.boxWidth}
+          onChange={(e) => updateField('boxWidth', Number(e.target.value))}
+        />
+      </div>
 
-        <label>
-          Rotation
-          <input
-            type="number"
-            value={value.rotation ?? 0}
-            onChange={(e) => handleChange('rotation', Number(e.target.value))}
-          />
-        </label>
+      <div>
+        <label>Box Height: {overlay.boxHeight}px</label>
+        <input
+          type="range"
+          min="20"
+          max="300"
+          value={overlay.boxHeight}
+          onChange={(e) => updateField('boxHeight', Number(e.target.value))}
+        />
+      </div>
+
+      <div>
+        <label>Font Size: {overlay.fontSize}px</label>
+        <input
+          type="range"
+          min="10"
+          max="80"
+          value={overlay.fontSize}
+          onChange={(e) => updateField('fontSize', Number(e.target.value))}
+        />
+      </div>
+
+      <div>
+        <label>Rotation: {overlay.rotation}°</label>
+        <input
+          type="range"
+          min="0"
+          max="360"
+          value={overlay.rotation}
+          onChange={(e) => updateField('rotation', Number(e.target.value))}
+        />
       </div>
     </div>
   )

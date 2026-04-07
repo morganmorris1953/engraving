@@ -5,7 +5,7 @@ export const companyType = {
   fields: [
     {
       name: 'name', // Must be exactly 'name'
-      title: 'Company Name',
+      title: 'company.ts - Company Name',
       type: 'string',
     },
     {

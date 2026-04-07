@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { client } from "./sanity";
 
 export function useLiveQuery(query: string, params: any) {
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<any[]>([]);
 
   useEffect(() => {
     let subscription: any;
@@ -14,22 +14,27 @@ export function useLiveQuery(query: string, params: any) {
       try {
         // Initial fetch
         const initial = await client.fetch(query, params);
+
         if (isMounted) {
-          setData(initial);
+          setData(Array.isArray(initial) ? initial : []);
         }
 
-        // Subscribe to real-time updates
+        // Subscribe to changes
         subscription = client
-          .listen(query, params, {
-            visibility: "query",
-          })
-          .subscribe((update: any) => {
-            if (update.result && isMounted) {
-              setData(update.result);
+          .listen(query, params, { visibility: "query" })
+          .subscribe(async () => {
+            try {
+              const updated = await client.fetch(query, params);
+
+              if (isMounted) {
+                setData(Array.isArray(updated) ? updated : []);
+              }
+            } catch (err) {
+              console.error("Refetch error:", err);
             }
           });
       } catch (err) {
-        console.error("Live query error:", err);
+        console.error("Live query init error:", err);
       }
     }
 

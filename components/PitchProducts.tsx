@@ -10,15 +10,52 @@ const PRODUCTS_QUERY = `
   basePrice,
   cloudinaryId,
   categories,
-  engravingLayout
+  engravingLayout{
+    text,
+    x,
+    y,
+    fontSize,
+    color,
+    rotation,
+    fontFamily,
+    alignment,
+    overlays[]{
+      text,
+      x,
+      y,
+      fontSize,
+      color,
+      rotation,
+      fontFamily,
+      alignment
+    }
+  },
+  overlays[]{
+    text,
+    x,
+    y,
+    fontSize,
+    color,
+    rotation,
+    fontFamily,
+    alignment
+  }
 }
 `;
 
 export default function PitchProducts({ companyCats, companyName }: any) {
-  const products = useLiveQuery(PRODUCTS_QUERY, {
-    companyCats,
-  });
+  // const products =
+  //   useLiveQuery(PRODUCTS_QUERY, {
+  //     companyCats,
+  //   }) || [];
+  const raw = useLiveQuery(PRODUCTS_QUERY, { companyCats });
 
+  const products = Array.isArray(raw)
+    ? raw
+    : Array.isArray((raw as any)?.data)
+      ? (raw as any).data
+      : [];
+  console.log("RAW PRODUCTS:", raw);
   if (!products) return <div>Loading...</div>;
 
   return (

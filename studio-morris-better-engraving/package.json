@@ -15,17 +15,20 @@
     "sanity"
   ],
   "dependencies": {
-    "@sanity/vision": "^5.18.0",
+    "@sanity/cli": "^6.3.1",
+    "@sanity/vision": "^5.19.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "sanity": "^5.18.0",
+    "sanity": "^5.19.0",
     "sanity-plugin-cloudinary": "^1.4.1",
     "styled-components": "^6.1.18"
   },
   "devDependencies": {
     "@sanity/eslint-config-studio": "^6.0.0",
     "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
     "eslint": "^9.28",
+    "jsdom": "^24.1.0",
     "prettier": "^3.5",
     "typescript": "^5.8"
   },
